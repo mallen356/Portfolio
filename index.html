@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Michael Allen — QA Engineer & AI Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090a;--bg2:#0d0e10;--bg3:#131417;--bg4:#1a1b1f;
+  --gold:#c9a84c;--gold2:#e8c96a;
+  --gold-dim:rgba(201,168,76,0.08);--gold-dim2:rgba(201,168,76,0.18);--gold-dim3:rgba(201,168,76,0.35);
+  --text:#e8e6e0;--text2:#8a8880;--text3:#45443f;
+  --border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.1);
+  --display:'Cormorant Garamond',serif;--sans:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:#000}
+a{color:inherit;text-decoration:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 3rem;background:rgba(8,9,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--display);font-size:1.2rem;font-weight:600;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:11px;color:var(--text2);letter-spacing:0.14em;text-transform:uppercase;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.25s ease}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-status{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem;border:1px solid var(--gold-dim3);padding:0.3rem 0.75rem}
+.status-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(201,168,76,0.015) 2px,rgba(201,168,76,0.015) 4px),radial-gradient(ellipse 80% 60% at 70% 40%,rgba(201,168,76,0.04) 0%,transparent 70%),var(--bg);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:1100px;width:100%;margin:0 auto}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);opacity:0.6}
+.hero-name{font-family:var(--display);font-size:clamp(4.5rem,10vw,9.5rem);font-weight:600;line-height:0.92;letter-spacing:-0.01em;color:var(--text);margin-bottom:0.15em}
+.hero-name em{font-style:italic;font-weight:300;color:var(--gold)}
+.hero-rule{width:100%;height:1px;background:linear-gradient(90deg,var(--gold) 0%,rgba(201,168,76,0.1) 60%,transparent 100%);margin:2rem 0}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.hero-desc{font-family:var(--sans);font-size:1rem;font-weight:300;color:var(--text2);line-height:1.85;max-width:520px}
+.hero-badges{display:flex;flex-direction:column;gap:0.6rem;align-items:flex-end}
+.badge{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;border:1px solid var(--border);padding:0.35rem 0.85rem;white-space:nowrap}
+.badge.active{color:var(--gold);border-color:var(--gold-dim3)}
+.hero-ctas{display:flex;gap:1rem;margin-top:2.5rem}
+.btn-gold{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 2rem;background:var(--gold);color:#000;border:none;cursor:pointer;font-weight:500;transition:background 0.2s,transform 0.15s;display:inline-block}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 2rem;background:transparent;color:var(--text2);border:1px solid var(--border2);cursor:pointer;transition:color 0.2s,border-color 0.2s,transform 0.15s;display:inline-block}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold-dim3);transform:translateY(-2px)}
+
+.section-wrap{max-width:1100px;margin:0 auto;padding:7rem 3rem}
+.full-bleed{background:var(--bg2)}
+.full-bleed .section-wrap{padding:7rem 3rem}
+
+.sh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.5rem;margin-bottom:4rem}
+.sh-label{font-family:var(--mono);font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:0.18em;white-space:nowrap}
+.sh-rule{height:1px;background:var(--border2)}
+.sh-title{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.75rem);font-weight:600;letter-spacing:0.02em;color:var(--text);white-space:nowrap}
+
+.about-grid{display:grid;grid-template-columns:3fr 2fr;gap:5rem;align-items:start}
+.about-text p{font-weight:300;color:var(--text2);line-height:1.95;margin-bottom:1.35rem;font-size:1.0625rem}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-meta{display:flex;flex-direction:column;gap:0}
+.meta-row{display:flex;flex-direction:column;gap:0.2rem;padding:1.1rem 0;border-bottom:1px solid var(--border)}
+.meta-row:first-child{padding-top:0}
+.meta-row:last-child{border-bottom:none}
+.meta-key{font-family:var(--mono);font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:0.14em}
+.meta-val{font-size:14px;color:var(--text);font-weight:300}
+
+.skills-outer{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border)}
+.skill-row{background:var(--bg2);display:grid;grid-template-columns:220px 1fr;gap:0}
+.skill-cat{padding:1.75rem 2rem;border-right:1px solid var(--border);font-family:var(--display);font-size:1.1rem;font-weight:500;color:var(--text);font-style:italic;display:flex;align-items:center}
+.skill-items{padding:1.75rem 2rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center}
+.stag{font-family:var(--mono);font-size:11px;color:var(--text2);border:1px solid var(--border);padding:0.3rem 0.75rem;letter-spacing:0.04em;transition:color 0.2s,border-color 0.2s,background 0.2s;cursor:default}
+.stag:hover{color:var(--gold);border-color:var(--gold-dim3);background:var(--gold-dim)}
+.stag.learning{color:var(--gold);border-color:var(--gold-dim3);background:var(--gold-dim)}
+
+.dossier{display:flex;flex-direction:column;gap:0}
+.dossier-item{display:grid;grid-template-columns:200px 1fr;gap:3rem;padding:3rem 0;border-bottom:1px solid var(--border);position:relative}
+.dossier-item:first-child{padding-top:0}
+.dossier-item:last-child{border-bottom:none}
+.dossier-period{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.08em;line-height:1.6;margin-bottom:0.75rem}
+.dossier-active{font-family:var(--mono);font-size:9px;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-dim3);padding:0.25rem 0.6rem;text-transform:uppercase;letter-spacing:0.14em;display:inline-block;margin-bottom:0.75rem}
+.dossier-type{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em}
+.dossier-role{font-family:var(--display);font-size:1.55rem;font-weight:600;letter-spacing:0.02em;margin-bottom:0.2rem;color:var(--text);line-height:1.2}
+.dossier-org{font-family:var(--mono);font-size:12px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.25rem}
+.dossier-bullets{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.25rem}
+.dossier-bullets li{font-size:14px;font-weight:300;color:var(--text2);padding-left:1.2rem;position:relative;line-height:1.8}
+.dossier-bullets li::before{content:'—';position:absolute;left:0;color:var(--gold);font-weight:300}
+.dossier-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
+.dtag{font-family:var(--mono);font-size:10px;color:var(--text3);border:1px solid var(--border);padding:0.2rem 0.6rem;letter-spacing:0.06em}
+
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border)}
+.cert-item{background:var(--bg2);padding:2rem 2.25rem;position:relative;overflow:hidden;transition:background 0.2s}
+.cert-item:hover{background:var(--bg3)}
+.cert-item::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);opacity:0;transition:opacity 0.2s}
+.cert-item:hover::before{opacity:1}
+.cert-num{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.12em;margin-bottom:1rem}
+.cert-name{font-family:var(--display);font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:0.4rem;letter-spacing:0.02em;line-height:1.3}
+.cert-issuer{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.08em}
+.cert-year{font-family:var(--mono);font-size:10px;color:var(--gold);margin-top:1rem;letter-spacing:0.08em}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border)}
+.project-card{background:var(--bg2);padding:2.25rem;position:relative;overflow:hidden;transition:background 0.25s;display:flex;flex-direction:column;gap:1rem}
+.project-card:hover{background:var(--bg3)}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity 0.25s}
+.project-card:hover::before{opacity:1}
+.project-num{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.14em}
+.project-title{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--text);line-height:1.25;letter-spacing:0.01em}
+.project-role{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase}
+.project-desc{font-size:13px;font-weight:300;color:var(--text2);line-height:1.85;flex:1}
+.project-stack{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.25rem}
+.pstag{font-family:var(--mono);font-size:10px;color:var(--text3);border:1px solid var(--border);padding:0.2rem 0.6rem;letter-spacing:0.06em}
+.project-link{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.5rem;border-bottom:1px solid var(--gold-dim3);padding-bottom:0.15rem;align-self:flex-start;transition:color 0.2s,border-color 0.2s}
+.project-link:hover{color:var(--gold2);border-color:var(--gold2)}
+.project-link::after{content:'↗';font-size:12px}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-heading{font-family:var(--display);font-size:clamp(2rem,4vw,3.5rem);font-weight:600;line-height:1.1;margin-bottom:1.5rem;color:var(--text)}
+.contact-heading em{font-style:italic;color:var(--gold)}
+.contact-body{font-size:1rem;font-weight:300;color:var(--text2);line-height:1.9;margin-bottom:2.5rem}
+.clinks{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.clink{background:var(--bg2);display:flex;align-items:center;gap:1.5rem;padding:1.25rem 1.5rem;transition:background 0.2s;cursor:pointer}
+.clink:hover{background:var(--bg4)}
+.clink-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:var(--text3);width:80px;flex-shrink:0}
+.clink-val{font-family:var(--mono);font-size:12px;color:var(--text);flex:1;letter-spacing:0.04em}
+.clink-arrow{font-family:var(--mono);font-size:11px;color:var(--gold);opacity:0;transition:opacity 0.2s}
+.clink:hover .clink-arrow{opacity:1}
+.availability-box{border:1px solid var(--border2);padding:2.5rem}
+.avail-header{font-family:var(--mono);font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:0.18em;display:flex;align-items:center;gap:0.75rem;margin-bottom:1.75rem}
+.avail-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:blink 2.5s infinite}
+.avail-line{display:flex;justify-content:space-between;align-items:baseline;padding:0.75rem 0;border-bottom:1px solid var(--border)}
+.avail-line:last-child{border-bottom:none}
+.avail-key{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.08em}
+.avail-val{font-family:var(--mono);font-size:11px;color:var(--text);letter-spacing:0.06em}
+.avail-val.gold{color:var(--gold)}
+
+/* FOOTER */
+.footer-outer{border-top:1px solid var(--border)}
+footer{max-width:1100px;margin:0 auto;padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.footer-sig{font-family:var(--display);font-size:1rem;font-style:italic;color:var(--text3);letter-spacing:0.05em}
+.footer-center{display:flex;flex-direction:column;align-items:center;gap:0.5rem}
+.footer-upwork{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;border:1px solid var(--gold-dim3);padding:0.5rem 1.25rem;transition:background 0.2s,color 0.2s;display:inline-flex;align-items:center;gap:0.5rem}
+.footer-upwork:hover{background:var(--gold-dim);color:var(--gold2)}
+.footer-upwork::after{content:'↗';font-size:11px}
+.footer-mono{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.1em}
+
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fi.vis{opacity:1;transform:none}
+.fi-delay-1{transition-delay:0.1s}
+.fi-delay-2{transition-delay:0.2s}
+.fi-delay-3{transition-delay:0.3s}
+
+@media(max-width:768px){
+  nav{padding:1.1rem 1.5rem}
+  .nav-links,.nav-status{display:none}
+  .hero{padding:0 1.5rem 4rem}
+  .section-wrap,.full-bleed .section-wrap{padding:5rem 1.5rem}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .dossier-item{grid-template-columns:1fr;gap:0.5rem}
+  .skill-row{grid-template-columns:1fr}
+  .skill-cat{border-right:none;border-bottom:1px solid var(--border);padding:1.25rem 1.5rem}
+  .skill-items{padding:1.25rem 1.5rem}
+  .projects-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:flex-start;gap:1.25rem;padding:2rem 1.5rem}
+  .footer-center{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Michael Allen</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status"><span class="status-dot"></span>Open to Roles</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">QA Engineer &nbsp;&bull;&nbsp; AI Automation Specialist &nbsp;&bull;&nbsp; Northeastern Pennsylvania</div>
+    <h1 class="hero-name">Michael<br/><em>Allen.</em></h1>
+    <div class="hero-rule"></div>
+    <div class="hero-bottom">
+      <div>
+        <p class="hero-desc">I build test frameworks that hold under pressure, audit digital experiences for accessibility compliance, and wire AI into quality workflows. Precision isn't optional — it's the brief.</p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn-gold">View Projects</a>
+          <a href="#contact" class="btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <div class="badge active">Playwright / TypeScript</div>
+        <div class="badge active">WCAG 2.1 AA</div>
+        <div class="badge active">AI Automation Certified</div>
+        <div class="badge active">Python &amp; AI Development</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="sh fi">
+      <span class="sh-label">About</span>
+      <div class="sh-rule"></div>
+      <h2 class="sh-title">The Operative</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fi fi-delay-1">
+        <p>I'm a <strong>QA Engineer and AI Automation Specialist</strong> with 3+ years of hands-on experience building automation infrastructure for enterprise clients — including financial platforms where defects are not tolerated. Currently at <strong>Tamman Inc.</strong>, I own end-to-end quality strategy for customer-facing Bank of America applications, driving automation coverage, CI/CD validation, and accessibility compliance.</p>
+        <p>Beyond traditional QA, I hold an <strong>AI Automation Engineering certification</strong> and actively integrate generative AI tools — Claude, Gemini, Copilot, GitLab Duo — into testing workflows to reduce manual effort and accelerate release velocity. I also build intelligent automation pipelines using <strong>n8n</strong>, connecting APIs, CRMs, and communication platforms into end-to-end systems. My stack continues to grow with <strong>Python and AI/LLM development practices</strong> as active parts of my toolkit.</p>
+        <p>Before tech, I led as a <strong>4-year starting wide receiver and 4-time All-PSAC honoree</strong> at Bloomsburg University — a foundation that shaped how I approach every role: disciplined preparation, accountability under pressure, and elevating the people around me. I carried that into coaching and operations leadership before transitioning fully into software quality engineering.</p>
+      </div>
+      <div class="about-meta fi fi-delay-2">
+        <div class="meta-row"><span class="meta-key">Current Role</span><span class="meta-val">QA Engineer — Tamman Inc.</span></div>
+        <div class="meta-row"><span class="meta-key">Location</span><span class="meta-val">Northeastern PA &nbsp;·&nbsp; Remote</span></div>
+        <div class="meta-row"><span class="meta-key">Education</span><span class="meta-val">B.S. Science & Technology<br/>Bloomsburg University, 2019</span></div>
+        <div class="meta-row"><span class="meta-key">Domain Focus</span><span class="meta-val">Fintech &nbsp;·&nbsp; Accessibility &nbsp;·&nbsp; AI Tooling</span></div>
+        <div class="meta-row"><span class="meta-key">Stack</span><span class="meta-val">Playwright · n8n · Python · Claude · Gemini</span></div>
+        <div class="meta-row"><span class="meta-key">Freelance</span><span class="meta-val">AI Automation Specialist — Upwork</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="full-bleed" id="skills">
+  <div class="section-wrap">
+    <div class="sh fi">
+      <span class="sh-label">Skills</span>
+      <div class="sh-rule"></div>
+      <h2 class="sh-title">Tech Stack</h2>
+    </div>
+    <div class="skills-outer fi fi-delay-1">
+      <div class="skill-row">
+        <div class="skill-cat">Test Automation</div>
+        <div class="skill-items">
+          <span class="stag">Playwright</span><span class="stag">TypeScript</span><span class="stag">Cypress</span>
+          <span class="stag">Jest</span><span class="stag">Selenium</span><span class="stag">E2E Testing</span>
+          <span class="stag">Regression Testing</span><span class="stag">Cross-browser Testing</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">API & Backend</div>
+        <div class="skill-items">
+          <span class="stag">REST API Testing</span><span class="stag">Postman</span>
+          <span class="stag">JSON / XML Validation</span><span class="stag">PostgreSQL</span>
+          <span class="stag">GraphQL</span><span class="stag">Backend Validation</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">AI & Automation</div>
+        <div class="skill-items">
+          <span class="stag">n8n Workflows</span><span class="stag">Claude</span><span class="stag">Gemini</span>
+          <span class="stag">GitHub Copilot</span><span class="stag">GitLab Duo</span>
+          <span class="stag">Prompt Engineering</span><span class="stag">LLM Evaluation</span>
+          <span class="stag">AI Test Generation</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Accessibility</div>
+        <div class="skill-items">
+          <span class="stag">WCAG 2.1 AA</span><span class="stag">axe DevTools</span>
+          <span class="stag">ARC Toolkit</span><span class="stag">Screen Reader Testing</span>
+          <span class="stag">Accessibility Audits</span><span class="stag">UI/UX Principles</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">DevOps & Tools</div>
+        <div class="skill-items">
+          <span class="stag">GitLab CI/CD</span><span class="stag">GitHub</span><span class="stag">Jira</span>
+          <span class="stag">VS Code</span><span class="stag">Browser DevTools</span>
+          <span class="stag">Adobe Experience Manager</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-items">
+          <span class="stag">TypeScript</span><span class="stag">JavaScript</span>
+          <span class="stag">Python</span><span class="stag">HTML / CSS</span>
+          <span class="stag learning">AI Development ✦ active</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="sh fi">
+      <span class="sh-label">Experience</span>
+      <div class="sh-rule"></div>
+      <h2 class="sh-title">Dossier</h2>
+    </div>
+    <div class="dossier">
+
+      <div class="dossier-item fi">
+        <div class="dossier-meta">
+          <div class="dossier-active">Active</div>
+          <div class="dossier-period">May 2024<br/>Present</div>
+          <div class="dossier-type">Full-time · Remote</div>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-role">QA Engineer</div>
+          <div class="dossier-org">Tamman Inc.</div>
+          <ul class="dossier-bullets">
+            <li>Own end-to-end quality strategy for customer-facing Bank of America banking applications, ensuring production readiness and financial data integrity.</li>
+            <li>Build scalable Playwright (TS/JS) automation suites using TypeScript, JavaScript, and Python — significantly improving regression stability and release velocity across enterprise deployments.</li>
+            <li>Accelerate QA workflows using generative AI — Claude, Gemini, Copilot — for automated test scenario generation, reducing manual effort by 30%.</li>
+            <li>Integrate CI/CD delivery via GitLab pipelines, validating branch deployments and environment health for seamless, low-risk releases.</li>
+            <li>Lead WCAG 2.1 AA accessibility audits using axe DevTools and ARC Toolkit, and mentor junior engineers on automation best practices and testing strategy.</li>
+            <li>Execute backend API validation using Postman across critical banking services, auditing data integrity and service reliability.</li>
+          </ul>
+          <div class="dossier-tags">
+            <span class="dtag">Playwright</span><span class="dtag">TypeScript</span><span class="dtag">JavaScript</span>
+            <span class="dtag">Python</span><span class="dtag">WCAG 2.1 AA</span><span class="dtag">ARC Toolkit</span>
+            <span class="dtag">GitLab CI/CD</span><span class="dtag">Claude</span><span class="dtag">Gemini</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-item fi fi-delay-1">
+        <div class="dossier-meta">
+          <div class="dossier-period">Aug 2023<br/>Feb 2024</div>
+          <div class="dossier-type">Full-time · Remote</div>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-role">QA Engineer</div>
+          <div class="dossier-org">TripleTen Bootcamp</div>
+          <ul class="dossier-bullets">
+            <li>Designed and executed manual and automated tests for web and mobile applications with a quality-first mindset.</li>
+            <li>Engineered API tests across multiple endpoints, validating GET/POST/PUT/DELETE response structures, data integrity, and backend functionality.</li>
+            <li>Performed database validation using PostgreSQL to ensure data accuracy and system integrity.</li>
+            <li>Authored comprehensive test plans, test cases, and bug reports — delivered 9 approved projects on schedule.</li>
+          </ul>
+          <div class="dossier-tags">
+            <span class="dtag">Manual QA</span><span class="dtag">API Testing</span>
+            <span class="dtag">PostgreSQL</span><span class="dtag">Test Plans</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-item fi fi-delay-2">
+        <div class="dossier-meta">
+          <div class="dossier-period">Prior</div>
+          <div class="dossier-type">Full-time</div>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-role">IAQ Operations Manager</div>
+          <div class="dossier-org">Quality Degree Inc.</div>
+          <ul class="dossier-bullets">
+            <li>Managed indoor air quality assessments and remediation projects for commercial and residential clients, overseeing field teams and technical documentation.</li>
+            <li>Coordinated cross-functional teams under time-sensitive, high-stakes conditions where precision and clear communication were non-negotiable.</li>
+            <li>Applied systematic inspection methodologies and rigorous reporting standards — a direct precursor to the documentation and defect lifecycle discipline used in QA today.</li>
+          </ul>
+          <div class="dossier-tags">
+            <span class="dtag">Operations Management</span><span class="dtag">Technical Documentation</span><span class="dtag">Team Leadership</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dossier-item fi fi-delay-3">
+        <div class="dossier-meta">
+          <div class="dossier-period">Prior</div>
+          <div class="dossier-type">Full-time</div>
+        </div>
+        <div class="dossier-body">
+          <div class="dossier-role">Head Strength & Conditioning Coach</div>
+          <div class="dossier-org">Henley Elite Athlete Training</div>
+          <ul class="dossier-bullets">
+            <li>Led a coaching staff and athlete development program, translating the accountability and discipline forged as a 4-year starting wide receiver and 4-time All-PSAC honoree at Bloomsburg University into a culture of measurable performance outcomes.</li>
+            <li>Designed periodized training systems with documented progressions, metrics, and evaluations — the same process-driven rigor applied to QA today.</li>
+            <li>Managed athlete relationships, staff coordination, and program delivery across multiple concurrent cohorts.</li>
+          </ul>
+          <div class="dossier-tags">
+            <span class="dtag">Leadership</span><span class="dtag">Program Design</span><span class="dtag">Performance Metrics</span><span class="dtag">Team Management</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<div class="full-bleed" id="certifications">
+  <div class="section-wrap">
+    <div class="sh fi">
+      <span class="sh-label">Certifications</span>
+      <div class="sh-rule"></div>
+      <h2 class="sh-title">Credentials</h2>
+    </div>
+    <div class="certs-grid fi fi-delay-1">
+      <div class="cert-item">
+        <div class="cert-num">01</div>
+        <div class="cert-name">AI Automation Engineering</div>
+        <div class="cert-issuer">Jobescape</div>
+        <div class="cert-year">2026</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-num">02</div>
+        <div class="cert-name">QA Engineering</div>
+        <div class="cert-issuer">TripleTen</div>
+        <div class="cert-year">2023 – 2024</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-num">03</div>
+        <div class="cert-name">WCAG 2.1 AA Accessibility Compliance</div>
+        <div class="cert-issuer">Applied Practice — Tamman Inc.</div>
+        <div class="cert-year">Enterprise Audits</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-num">04</div>
+        <div class="cert-name">Playwright Automation Framework</div>
+        <div class="cert-issuer">TypeScript · Production Suites</div>
+        <div class="cert-year">Bank of America</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="sh fi">
+      <span class="sh-label">Projects</span>
+      <div class="sh-rule"></div>
+      <h2 class="sh-title">Portfolio</h2>
+    </div>
+    <div class="projects-grid fi fi-delay-1">
+
+      <div class="project-card">
+        <div class="project-num">01 &nbsp;/&nbsp; AI Automation</div>
+        <div class="project-title">Client Onboarding Automation System</div>
+        <div class="project-role">AI Automation Developer &nbsp;·&nbsp; Workflow Architect</div>
+        <p class="project-desc">Built a fully automated client onboarding pipeline using n8n. A Jotform submission triggers input validation, contact creation in HubSpot CRM, and structured team notifications via Telegram. The system delivers welcome emails, loyalty program guides, timed follow-up offers, and status updates automatically — updating CRM stages and alerting the team when onboarding is complete.</p>
+        <div class="project-stack">
+          <span class="pstag">n8n</span><span class="pstag">HubSpot CRM</span><span class="pstag">JotForm</span>
+          <span class="pstag">Gmail</span><span class="pstag">Telegram</span><span class="pstag">Google Drive</span>
+          <span class="pstag">Workflow Automation</span>
+        </div>
+        <a href="https://www.upwork.com/freelancers/~01d7ce0d19d066fa30?p=2044544259884777472" class="project-link" target="_blank" rel="noopener">View on Upwork</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02 &nbsp;/&nbsp; AI Automation</div>
+        <div class="project-title">Analytics & Order Reporting Workflow</div>
+        <div class="project-role">AI Automation Developer &nbsp;·&nbsp; Workflow Architect</div>
+        <p class="project-desc">Built an analytics automation workflow using n8n that connects to a custom ERP system via authenticated HTTP request. The system filters processing orders, stores structured records in Airtable, calculates weekly totals and revenue using JavaScript, and sends automated performance summaries to Discord — enabling real-time order tracking and operational visibility.</p>
+        <div class="project-stack">
+          <span class="pstag">n8n</span><span class="pstag">Airtable</span><span class="pstag">Discord</span>
+          <span class="pstag">HTTP / ERP</span><span class="pstag">JavaScript</span>
+          <span class="pstag">Workflow Automation</span>
+        </div>
+        <a href="https://www.upwork.com/freelancers/~01d7ce0d19d066fa30?p=2043083008897486848" class="project-link" target="_blank" rel="noopener">View on Upwork</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03 &nbsp;/&nbsp; AI Automation</div>
+        <div class="project-title">AI-Powered Feedback Classification Agent</div>
+        <div class="project-role">AI Automation Developer &nbsp;·&nbsp; Workflow Architect</div>
+        <p class="project-desc">Built an AI-powered feedback automation system using n8n and Google Gemini. When a new row is added to Google Sheets, a Gemini LLM agent classifies feedback by category and area, then updates the sheet and routes notifications to the correct department via Gmail — enabling faster, structured response management across kitchen, delivery, and service teams.</p>
+        <div class="project-stack">
+          <span class="pstag">n8n</span><span class="pstag">Google Gemini</span><span class="pstag">Google Sheets</span>
+          <span class="pstag">Gmail</span><span class="pstag">LLM Agent</span>
+          <span class="pstag">Structured Output Parsing</span>
+        </div>
+        <a href="https://www.upwork.com/freelancers/~01d7ce0d19d066fa30?p=2041637329231216640" class="project-link" target="_blank" rel="noopener">View on Upwork</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="full-bleed" id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="fi">
+        <h2 class="contact-heading">Let's build<br/>something <em>sharp.</em></h2>
+        <p class="contact-body">Open to QA Engineer II roles and AI automation engagements — remote preferred. I respond within 24 hours.</p>
+        <div class="clinks">
+          <a href="https://www.linkedin.com/in/michael-allen356/" class="clink" target="_blank" rel="noopener">
+            <span class="clink-label">LinkedIn</span>
+            <span class="clink-val">michael-allen356</span>
+            <span class="clink-arrow">↗</span>
+          </a>
+          <a href="https://www.upwork.com/freelancers/~01d7ce0d19d066fa30" class="clink" target="_blank" rel="noopener">
+            <span class="clink-label">Upwork</span>
+            <span class="clink-val">AI Automation Specialist</span>
+            <span class="clink-arrow">↗</span>
+          </a>
+          <a href="mailto:Michaelallen3567@gmail.com" class="clink">
+            <span class="clink-label">Email</span>
+            <span class="clink-val">Michaelallen3567@gmail.com</span>
+            <span class="clink-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="fi fi-delay-1">
+        <div class="availability-box">
+          <div class="avail-header"><span class="avail-dot"></span>Status — Active</div>
+          <div class="avail-line"><span class="avail-key">Availability</span><span class="avail-val gold">Open</span></div>
+          <div class="avail-line"><span class="avail-key">Role Type</span><span class="avail-val">Full-time</span></div>
+          <div class="avail-line"><span class="avail-key">Work Mode</span><span class="avail-val">Remote Preferred</span></div>
+          <div class="avail-line"><span class="avail-key">Target Level</span><span class="avail-val">QA Engineer II</span></div>
+          <div class="avail-line"><span class="avail-key">Response Time</span><span class="avail-val">Within 24 hrs</span></div>
+          <div class="avail-line"><span class="avail-key">Phone</span><span class="avail-val">484-752-0204</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-outer">
+  <footer>
+    <span class="footer-sig">Michael Allen</span>
+    <div class="footer-center">
+      <a href="https://www.upwork.com/freelancers/~01d7ce0d19d066fa30" class="footer-upwork" target="_blank" rel="noopener">View Upwork Profile</a>
+    </div>
+    <span class="footer-mono">QA Engineer &nbsp;·&nbsp; AI Automation &nbsp;·&nbsp; © 2026</span>
+  </footer>
+</div>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis') });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fi').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
